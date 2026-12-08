@@ -24,6 +24,30 @@
           "value": "这一猜想询问能否用统一的差集迭代次数从斐波那契数得到每个整数。"
         }
       },
+      "review": {
+        "boundary_cases": "The repeated initial 1 has no multiplicity as a set element. Zero enters the augmented input and every positive iterate. Each initial-stage comparison is included, and the union starts with the first iterate.",
+        "correspondence": {
+          "conclusion": "The unaugmented Fibonacci set has no finite stabilizing stage. The zero-adjoined set generates ℤ via the positive-iterate union and also has no finite stabilizing stage.",
+          "correspondence": "The Lean range uses Nat.fib (n + 1) cast to ℤ. The recursion uses b − a, the union shifts the index by one, and the three conjuncts express the unaugmented length, augmented generation, and augmented length.",
+          "definitions": "Use additive ℤ and F = {Fₙ | n ≥ 1}. The first left difference is −A + A, Dif⁰ is A, and Dif^∞ is the union of positive iterates. Finite length is indexed by the first consecutive equality.",
+          "hypotheses": "F₁ = F₂ = 1 and Fₙ₊₂ = Fₙ₊₁ + Fₙ for n ≥ 1. There are no parameters beyond the iteration counts over ℕ and membership in subsets of ℤ.",
+          "reviewer": "site-review-YWxwNTxUzSVqgV7SCCjXUplJ_NZQR30Y1gaQv3tkJMM",
+          "scope": "The two assertions of Conjecture II are included. Problem 3.22 covers square tails. Problem 3.24(i) concerns fixed-exponent power values, and 3.24(ii) and (iii) concern fixed-base powers. Section 1.4(g2) forward takes the infinite-length premise and concludes a subindex property.",
+          "source_statement": "Hooshmand, arXiv:2604.08724v1, Section 3.1, printed and PDF p. 24, Conjecture II immediately after Theorem 3.25. Section 1, pp. 1–2, defines the difference, iteration, length and angle-bracket notation."
+        },
+        "dependencies": "Section 1 and the Fibonacci definition on p. 24 specify the source meanings. The frozen Lean file imports Mathlib for natural Fibonacci values and indexed set unions.",
+        "domains": "Natural positive Fibonacci indices obtained from ℕ by adding one, nonnegative iteration counts, integer values and subsets of additive ℤ.",
+        "evidence": {
+          "audit_sha256": "18edd784eeaa6644fe638d8b1233563e05b083b4dfd5ce1158d5002b56942364",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3cc2134bafc7aca88fb4cbc552e25055fa24ba8e695ef3aedb609dfca21185ac"
+        },
+        "nonvacuity": "The first difference contains 1, all positive iterates are nested and their union is closed under subtraction. Both inputs have union ℤ.",
+        "preparer": "site-publication-316c9756775efb0a59d110c5358b73d5c4599f1f",
+        "reviewer": "site-review-YWxwNTxUzSVqgV7SCCjXUplJ_NZQR30Y1gaQv3tkJMM",
+        "source_sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4",
+        "target_digest": "04e819eb9a1c7d058dbef3a656e4b3efe031b17565bdd053079361c8276dcf53"
+      },
       "source": {
         "authors": [
           "Mohammad Hadi Hooshmand"
@@ -34,7 +58,7 @@
         "revision": "316c9756775efb0a59d110c5358b73d5c4599f1f",
         "sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "04e819eb9a1c7d058dbef3a656e4b3efe031b17565bdd053079361c8276dcf53"
     }
   }
