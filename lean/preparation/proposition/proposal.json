@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $F=\\{F_n:n\\ge1\\}$ be the set of Fibonacci numbers",
+      "id": "fibonacci-set",
+      "lean_fragment": "Set.range (fun n : ℕ => (Nat.fib (n + 1) : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{n+1}(S)=\\{b-a:a,b\\in\\operatorname{Dif}^n(S)\\},\\qquad",
+      "id": "iterated-difference",
+      "lean_fragment": "∃ b ∈ hooshmandIteratedDifference A n, b - a = z",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{n\\ge1}\\operatorname{Dif}^n(S).",
+      "id": "positive-iterate-union",
+      "lean_fragment": "⋃ n : ℕ, hooshmandIteratedDifference A (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$dl^\\infty(F)=\\infty$",
+      "id": "fibonacci-infinite-length",
+      "lean_fragment": "∀ n : ℕ, hooshmandIteratedDifference hooshmandFibonacci n ≠\n    hooshmandIteratedDifference hooshmandFibonacci (n + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{Dif}^{\\infty}(F_0^\\ast)=\\mathbb Z$",
+      "id": "zero-adjoined-generation",
+      "lean_fragment": "hooshmandDifferenceUnion (insert 0 hooshmandFibonacci) = Set.univ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$dl^\\infty(F_0^\\ast)=\\infty$",
+      "id": "zero-adjoined-infinite-length",
+      "lean_fragment": "∀ n : ℕ, hooshmandIteratedDifference (insert 0 hooshmandFibonacci) n ≠\n    hooshmandIteratedDifference (insert 0 hooshmandFibonacci) (n + 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-316c9756775efb0a59d110c5358b73d5c4599f1f",
+  "reading": {
+    "en": {
+      "contribution": "Conjecture II asks for infinite difference length of the positive-index Fibonacci set and for generation of ℤ with infinite difference length after adjoining zero.",
+      "credit": "Mohammad Hadi Hooshmand stated Conjecture II in arXiv:2604.08724v1, Section 3.1, p. 24 (9 April 2026). His Theorem 3.25 proves first-difference nonsyndeticity and index stability. An earlier written implication follows from Christiane Frougny and Wolfgang Steiner, arXiv:0803.2874v2, Sections 4.3–4.4, PDF Theorem 4.10. Their minimum signed Fibonacci weight is unbounded, and depth n uses at most 2^n terms.",
+      "motivation": "The conjecture asks whether generating each integer from the Fibonacci set by iterating differences requires arbitrarily large depth.",
+      "statement": "Let $F=\\{F_n:n\\ge1\\}$ be the set of Fibonacci numbers and let $F_0^\\ast=F\\cup\\{0\\}$. For $S\\subseteq\\mathbb Z$, define\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{n+1}(S)=\\{b-a:a,b\\in\\operatorname{Dif}^n(S)\\},\\qquad\n\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{n\\ge1}\\operatorname{Dif}^n(S).\n$$\nThe $\\infty$-difference length $dl^\\infty(S)$ is the least nonnegative integer $n$ for which $\\operatorname{Dif}^{n}(S)=\\operatorname{Dif}^{n+1}(S)$. If no such $n$ exists, the length is $\\infty$.\n\nProve Hooshmand’s Conjecture II that $dl^\\infty(F)=\\infty$ and $\\mathbb Z=\\langle F\\rangle^{(\\infty)}$. The second assertion means that $\\operatorname{Dif}^{\\infty}(F_0^\\ast)=\\mathbb Z$ and $dl^\\infty(F_0^\\ast)=\\infty$.",
+      "title": "Hooshmand’s Conjecture II on the infinite difference length of the Fibonacci numbers"
+    },
+    "zh": {
+      "contribution": "猜想 II 断言正下标斐波那契数集的差长度无穷，并断言该集合添零后生成全体整数且差长度仍无穷。",
+      "credit": "Mohammad Hadi Hooshmand 在 2026 年 4 月 9 日的 arXiv:2604.08724v1 第 3.1 节第 24 页提出猜想 II。同页定理 3.25 证明第一差集非 syndetic 和指数稳定。Christiane Frougny 与 Wolfgang Steiner 在更早的 arXiv:0803.2874v2 第 4.3–4.4 节给出可推出猜想的书面结果，其中 PDF 定理 4.10 蕴含最小带符号斐波那契权重无界，而第 n 次迭代至多使用 2^n 项。",
+      "motivation": "猜想考察从斐波那契数集经有限次差集迭代得到任意整数时，所需深度是否无统一上界。",
+      "statement": "令 $F=\\{F_n:n\\ge1\\}$ 为斐波那契数集，并令 $F_0^\\ast=F\\cup\\{0\\}$。对 $S\\subseteq\\mathbb Z$ 定义\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{n+1}(S)=\\{b-a:a,b\\in\\operatorname{Dif}^n(S)\\},\\qquad\n\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{n\\ge1}\\operatorname{Dif}^n(S).\n$$\n$\\infty$-差长度 $dl^\\infty(S)$ 是满足下式的最小非负整数 $n$，即 $\\operatorname{Dif}^{n}(S)=\\operatorname{Dif}^{n+1}(S)$。若不存在这样的 $n$，则长度为 $\\infty$。\n\n证明 Hooshmand 猜想 II，即 $dl^\\infty(F)=\\infty$ 且 $\\mathbb Z=\\langle F\\rangle^{(\\infty)}$。后一式表示 $\\operatorname{Dif}^{\\infty}(F_0^\\ast)=\\mathbb Z$ 且 $dl^\\infty(F_0^\\ast)=\\infty$。",
+      "title": "Hooshmand 猜想 II：斐波那契数集的 ∞-差长度无穷"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-085504-2416-HooshmandFibonacciInfiniteDifferenceLength",
+  "review_scope": {
+    "boundary_cases": "The repeated initial 1 has no multiplicity as a set element. Zero enters the augmented input and every positive iterate. Each initial-stage comparison is included, and the union starts with the first iterate.",
+    "correspondence": {
+      "conclusion": "The unaugmented Fibonacci set has no finite stabilizing stage. The zero-adjoined set generates ℤ via the positive-iterate union and also has no finite stabilizing stage.",
+      "correspondence": "The Lean range uses Nat.fib (n + 1) cast to ℤ. The recursion uses b − a, the union shifts the index by one, and the three conjuncts express the unaugmented length, augmented generation, and augmented length.",
+      "definitions": "Use additive ℤ and F = {Fₙ | n ≥ 1}. The first left difference is −A + A, Dif⁰ is A, and Dif^∞ is the union of positive iterates. Finite length is indexed by the first consecutive equality.",
+      "hypotheses": "F₁ = F₂ = 1 and Fₙ₊₂ = Fₙ₊₁ + Fₙ for n ≥ 1. There are no parameters beyond the iteration counts over ℕ and membership in subsets of ℤ.",
+      "reviewer": "site-review-YWxwNTxUzSVqgV7SCCjXUplJ_NZQR30Y1gaQv3tkJMM",
+      "scope": "The two assertions of Conjecture II are included. Problem 3.22 covers square tails. Problem 3.24(i) concerns fixed-exponent power values, and 3.24(ii) and (iii) concern fixed-base powers. Section 1.4(g2) forward takes the infinite-length premise and concludes a subindex property.",
+      "source_statement": "Hooshmand, arXiv:2604.08724v1, Section 3.1, printed and PDF p. 24, Conjecture II immediately after Theorem 3.25. Section 1, pp. 1–2, defines the difference, iteration, length and angle-bracket notation."
+    },
+    "dependencies": "Section 1 and the Fibonacci definition on p. 24 specify the source meanings. The frozen Lean file imports Mathlib for natural Fibonacci values and indexed set unions.",
+    "domains": "Natural positive Fibonacci indices obtained from ℕ by adding one, nonnegative iteration counts, integer values and subsets of additive ℤ.",
+    "nonvacuity": "The first difference contains 1, all positive iterates are nested and their union is closed under subtraction. Both inputs have union ℤ.",
+    "preparer": "site-publication-316c9756775efb0a59d110c5358b73d5c4599f1f",
+    "reviewer": "site-review-YWxwNTxUzSVqgV7SCCjXUplJ_NZQR30Y1gaQv3tkJMM",
+    "source_sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4",
+    "target_digest": "04e819eb9a1c7d058dbef3a656e4b3efe031b17565bdd053079361c8276dcf53"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohammad Hadi Hooshmand"
+    ],
+    "locator": "arXiv:2604.08724v1, Section 3.1, printed and PDF p. 24, Conjecture II, immediately after Theorem 3.25.",
+    "path": "README.md",
+    "prior_credit": "Hooshmand posed Conjecture II in 2026. His Theorem 3.25 establishes the index stability and common subindex aleph-zero of the Fibonacci set. Frougny and Steiner had shown in 2008 that the mean minimum weight of signed Fibonacci representations of integers grows without bound (Sections 4.3–4.4, Theorem 4.10). At depth n each iterated difference uses at most 2^n signed Fibonacci terms. Collecting equal terms gives an integer-digit representation of weight at most 2^n, and their normalization preserves this bound. Their theorem therefore implies that every finite iterate omits some integer. The first difference set contains 1 = 2 - 1, so the union of positive iterates is all of Z, including when zero is adjoined.",
+    "revision": "316c9756775efb0a59d110c5358b73d5c4599f1f",
+    "sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4"
+  },
+  "source_digest": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4",
+  "sources": {
+    "README.md": {
+      "sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Fib.Basic\nimport Mathlib.Data.Set.Lattice.Indexed\n\n/-- The paper starts the Fibonacci sequence at index one. -/\ndef hooshmandFibonacci : Set ℤ :=\n  Set.range (fun n : ℕ => (Nat.fib (n + 1) : ℤ))\n\n/-- The zeroth stage is the input set. Each successor takes all pairwise differences. -/\ndef hooshmandIteratedDifference (A : Set ℤ) : ℕ → Set ℤ\n  | 0 => A\n  | n + 1 =>\n      {z | ∃ a ∈ hooshmandIteratedDifference A n,\n           ∃ b ∈ hooshmandIteratedDifference A n, b - a = z}\n\n/-- The union uses the positive iterates, as in Section 1. -/\ndef hooshmandDifferenceUnion (A : Set ℤ) : Set ℤ :=\n  ⋃ n : ℕ, hooshmandIteratedDifference A (n + 1)\n\n/-- Conjecture II, including generation of the integers with infinite difference length. -/\ndef wishpool_target_prop : Prop :=\n  (∀ n : ℕ, hooshmandIteratedDifference hooshmandFibonacci n ≠\n    hooshmandIteratedDifference hooshmandFibonacci (n + 1)) ∧\n  hooshmandDifferenceUnion (insert 0 hooshmandFibonacci) = Set.univ ∧\n  (∀ n : ℕ, hooshmandIteratedDifference (insert 0 hooshmandFibonacci) n ≠\n    hooshmandIteratedDifference (insert 0 hooshmandFibonacci) (n + 1))\n",
+    "state": "preparing",
+    "target_digest": "04e819eb9a1c7d058dbef3a656e4b3efe031b17565bdd053079361c8276dcf53"
+  },
+  "target_id": "proposition"
+}
