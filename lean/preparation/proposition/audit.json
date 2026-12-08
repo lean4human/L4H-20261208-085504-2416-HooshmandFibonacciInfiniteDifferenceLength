@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "F₁ and F₂ give the same set element. Zero is adjoined only in the augmented clauses.",
+      "clause": "fibonacci-set",
+      "conclusion": "The set consists of exactly the Fibonacci values of positive index.",
+      "definitions": "Mathlib Nat.fib has fib 1 = fib 2 = 1 and the Fibonacci recurrence. Its values are cast to integers.",
+      "dependencies": "Mathlib.Data.Nat.Fib.Basic supplies the initialization and recurrence.",
+      "hypotheses": "The ambient group is additive ℤ and the section starts at F₁.",
+      "nonvacuity": "The range contains 1 at n = 0 and 2 at n = 2, so the first difference includes 2 − 1 = 1.",
+      "quantifiers": "The range over n : ℕ traverses each positive Fibonacci index via n + 1.",
+      "scope_and_credit": "Hooshmand defines this fixed set in Section 3.1 immediately before Theorem 3.25 and Conjecture II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal inputs give zero at positive stages of a nonempty set.",
+      "clause": "iterated-difference",
+      "conclusion": "Each successor stage consists of exactly all pairwise differences of the previous stage.",
+      "definitions": "The zero recursion branch is A. In the additive group ℤ, A⁻¹A consists of b − a with a and b in A.",
+      "dependencies": "Natural recursion fixes the iteration index, and subtraction in ℤ agrees with the paper’s additive left difference.",
+      "hypotheses": "Both elements of the difference lie in the previous stage, in ℤ.",
+      "nonvacuity": "The Fibonacci recurrence gives Fₙ = Fₙ₊₂ − Fₙ₊₁, so the Fibonacci set is contained in its first iterate.",
+      "quantifiers": "For every n : ℕ, membership at n + 1 requires two elements of the same nth iterate.",
+      "scope_and_credit": "Hooshmand defines the left difference and iteration in Section 1, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first term is Dif¹ and the zeroth iterate is excluded from the union indexing.",
+      "clause": "positive-iterate-union",
+      "conclusion": "An integer is in the union exactly when it is in some positive iterate.",
+      "definitions": "Dif^∞ is the union of the positive iterates of the same input set A.",
+      "dependencies": "Mathlib.Data.Set.Lattice.Indexed supplies indexed unions.",
+      "hypotheses": "Each term of the union is a subset of the common ambient group ℤ, and its arguments are the same initial set and a positive natural index.",
+      "nonvacuity": "The first iterate is nonempty for F and for F with zero adjoined.",
+      "quantifiers": "The index n + 1 traverses every positive natural number.",
+      "scope_and_credit": "The positive indexing is specified in Section 1, pp. 1–2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The n = 0 comparison is included. Zero belongs to Dif¹(F) and all positive-index Fibonacci numbers are positive.",
+      "clause": "fibonacci-infinite-length",
+      "conclusion": "Each iterate from the unaugmented set differs from the immediately following iterate, ruling out a finite value of the difference length.",
+      "definitions": "Section 1 defines finite difference length as the least nonnegative n with equal consecutive iterates. Any such equality makes the later iterates constant.",
+      "dependencies": "Uses hooshmandFibonacci, hooshmandIteratedDifference and equality of subsets of ℤ.",
+      "hypotheses": "The recursion starts from the positive-index Fibonacci value set F.",
+      "nonvacuity": "The positive-iterate union is ℤ, as verified by generation from 1 and closure under difference. The condition prohibits any uniform finite depth.",
+      "quantifiers": "The inequality holds at every nonnegative stage n.",
+      "scope_and_credit": "This is the first assertion of Hooshmand’s Conjecture II. Theorem 3.25 establishes first-difference nonsyndeticity and index stability. Frougny and Steiner supply the relevant earlier weight bound in arXiv:0803.2874v2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The augmented input contains 0 and the Fibonacci value 1, so the first difference already contains 1.",
+      "clause": "zero-adjoined-generation",
+      "conclusion": "The positive-iterate union of F ∪ {0} is ℤ.",
+      "definitions": "Section 1 identifies the generated subgroup with Dif^∞ after adjoining the identity, which is 0 in additive notation.",
+      "dependencies": "Uses insert, hooshmandDifferenceUnion and the universal subset of ℤ.",
+      "hypotheses": "The same Fibonacci set is used and 0 is adjoined before iteration.",
+      "nonvacuity": "The positive-iterate union is closed under subtraction and contains a generator of ℤ.",
+      "quantifiers": "Every z : ℤ belongs to some positive iterate of F ∪ {0}.",
+      "scope_and_credit": "This is the generation requirement of the angle-bracket assertion in Hooshmand’s Conjecture II.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the augmented set omits −1, which belongs to the first difference. At positive stages the two inputs have identical iterates by the Fibonacci recurrence and the symmetry of the first difference set.",
+      "clause": "zero-adjoined-infinite-length",
+      "conclusion": "No consecutive iterates of the augmented input coincide.",
+      "definitions": "The superscript ∞ on the angle-bracket expression is the difference length of the augmented input.",
+      "dependencies": "Uses insert and the same recursive difference in ℤ.",
+      "hypotheses": "Both stages in the inequality are generated by the recursion beginning with the Fibonacci set augmented by the additive identity 0.",
+      "nonvacuity": "The augmented union is all integers, so its no-finite-stabilization assertion concerns truly unbounded generation depth.",
+      "quantifiers": "The inequality holds for all n : ℕ, including zero.",
+      "scope_and_credit": "Together with the union equality this gives the full angle-bracket assertion posed by Hooshmand.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3cc2134bafc7aca88fb4cbc552e25055fa24ba8e695ef3aedb609dfca21185ac",
+  "repository": "lean4human/L4H-20261208-085504-2416-HooshmandFibonacciInfiniteDifferenceLength",
+  "reviewer_operation": "site-review-YWxwNTxUzSVqgV7SCCjXUplJ_NZQR30Y1gaQv3tkJMM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, bilingual publication and exact Lean file cover both clauses of Conjecture II in arXiv:2604.08724v1. Nat.fib at the positive indices matches the given recurrence and initial conditions. The unaugmented inequality quantifies over every nonnegative stage. Section 1 expands ℤ = ⟨F⟩^(∞) into the augmented union equality and the augmented inequality. Theorem 3.25 concerns index stability and the first difference. The earlier minimum-weight theorem of Frougny and Steiner implies the all-depth conclusion in writing, using signed Fibonacci summands and the bound 2^n at depth n. The independently elaborated semantics establish generation, the positive-stage equality after adjoining zero and the conditional weight implication.",
+  "source_digest": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4",
+  "target_id": "proposition"
+}
