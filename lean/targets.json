@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-085504-2416-HooshmandFibonacciInfiniteDifferenceLength",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $F=\\{F_n:n\\ge1\\}$ be the set of Fibonacci numbers and let $F_0^\\ast=F\\cup\\{0\\}$. For $S\\subseteq\\mathbb Z$, define\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{n+1}(S)=\\{b-a:a,b\\in\\operatorname{Dif}^n(S)\\},\\qquad\n\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{n\\ge1}\\operatorname{Dif}^n(S).\n$$\nThe $\\infty$-difference length $dl^\\infty(S)$ is the least nonnegative integer $n$ for which $\\operatorname{Dif}^{n}(S)=\\operatorname{Dif}^{n+1}(S)$. If no such $n$ exists, the length is $\\infty$.\n\nProve Hooshmand’s Conjecture II that $dl^\\infty(F)=\\infty$ and $\\mathbb Z=\\langle F\\rangle^{(\\infty)}$. The second assertion means that $\\operatorname{Dif}^{\\infty}(F_0^\\ast)=\\mathbb Z$ and $dl^\\infty(F_0^\\ast)=\\infty$.",
+          "title": "Hooshmand’s Conjecture II on the infinite difference length of the Fibonacci numbers",
+          "value": "The conjecture asks whether any uniform number of difference steps generates every integer from the Fibonacci numbers."
+        },
+        "zh": {
+          "statement": "令 $F=\\{F_n:n\\ge1\\}$ 为斐波那契数集，并令 $F_0^\\ast=F\\cup\\{0\\}$。对 $S\\subseteq\\mathbb Z$ 定义\n$$\n\\operatorname{Dif}^0(S)=S,\\qquad\n\\operatorname{Dif}^{n+1}(S)=\\{b-a:a,b\\in\\operatorname{Dif}^n(S)\\},\\qquad\n\\operatorname{Dif}^{\\infty}(S)=\\bigcup_{n\\ge1}\\operatorname{Dif}^n(S).\n$$\n$\\infty$-差长度 $dl^\\infty(S)$ 是满足下式的最小非负整数 $n$，即 $\\operatorname{Dif}^{n}(S)=\\operatorname{Dif}^{n+1}(S)$。若不存在这样的 $n$，则长度为 $\\infty$。\n\n证明 Hooshmand 猜想 II，即 $dl^\\infty(F)=\\infty$ 且 $\\mathbb Z=\\langle F\\rangle^{(\\infty)}$。后一式表示 $\\operatorname{Dif}^{\\infty}(F_0^\\ast)=\\mathbb Z$ 且 $dl^\\infty(F_0^\\ast)=\\infty$。",
+          "title": "Hooshmand 猜想 II：斐波那契数集的 ∞-差长度无穷",
+          "value": "这一猜想询问能否用统一的差集迭代次数从斐波那契数得到每个整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohammad Hadi Hooshmand"
+        ],
+        "locator": "arXiv:2604.08724v1, Section 3.1, printed and PDF p. 24, Conjecture II, immediately after Theorem 3.25.",
+        "path": "README.md",
+        "prior_credit": "Hooshmand posed Conjecture II in 2026. His Theorem 3.25 establishes the index stability and common subindex aleph-zero of the Fibonacci set. Frougny and Steiner had shown in 2008 that the mean minimum weight of signed Fibonacci representations of integers grows without bound (Sections 4.3–4.4, Theorem 4.10). At depth n each iterated difference uses at most 2^n signed Fibonacci terms. Collecting equal terms gives an integer-digit representation of weight at most 2^n, and their normalization preserves this bound. Their theorem therefore implies that every finite iterate omits some integer. The first difference set contains 1 = 2 - 1, so the union of positive iterates is all of Z, including when zero is adjoined.",
+        "revision": "316c9756775efb0a59d110c5358b73d5c4599f1f",
+        "sha256": "09752c37c08833f6ef4be96ff698a6d47027a209e3d357c45af36ae95cc0a1a4"
+      },
+      "state": "preparing",
+      "target_digest": "04e819eb9a1c7d058dbef3a656e4b3efe031b17565bdd053079361c8276dcf53"
+    }
+  }
 }
